@@ -16,13 +16,13 @@ a large number of tools or if you want to organize your tools into separate pack
 
 **Hint:** check `src/turtle_agent/scripts/turtle_agent.py` for examples on how to use both methods.
 
-See [Developer Documentation](DeveloperDocumentation.md) for best practices on creating `@tool` functions.
+See [Developer Documentation](Developer-Documentation) for best practices on creating `@tool` functions.
 
 ## Adding Prompts
 To add prompts to ROSA, you need to create a new instance of the `RobotSystemPrompts` class and pass it to the `ROSA`
 constructor using the `prompts` parameter. 
 
-See [Developer Documentation](DeveloperDocumentation.md) for best practices on creating system prompts.
+See [Developer Documentation](Developer-Documentation) for best practices on creating system prompts.
 
 ## Example
 Here is a quick and easy example showing how to add new tools and prompts to ROSA:

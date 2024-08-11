@@ -24,7 +24,7 @@ The FAQ section is split into various subsections based on the topic of the ques
 ---
 
 **Question:** How can I get started with ROSA? <br>
-**Answer:** To get started with ROSA, see the [Developer Documentation](DeveloperDocumentation.md) for instructions on installing ROSA and creating `@tool` functions. You can also refer to the [Customizing ROSA](CustomizingROSA.md) guide for information on adapting ROSA for your robot.
+**Answer:** To get started with ROSA, see the [Developer Documentation](Developer-Documentation) for instructions on installing ROSA and creating `@tool` functions. You can also refer to the [Custom Agents](Custom-Agents) guide for information on adapting ROSA for your robot.
 
 ---
 
@@ -39,9 +39,9 @@ The FAQ section is split into various subsections based on the topic of the ques
 **Question:** What are ROSA's limitations? <br>
 **Answer:** ROSA has various limitations that can be grouped into the following categories:
 - **Model Limitations**: 
-  - ROSA may not work with all LLM models. See the [Supported Models](SupportedModels.md) page for more information.
+  - ROSA may not work with all LLM models. See the [Supported Models](Supported-Models) page for more information.
   - The chosen model may not understand certain ROS commands or may provide incorrect responses.
-  - Each model has a context window limited to a certain number of tokens. If the context window is exceeded, the model may not provide accurate responses or may fail to respond at all. See the [Supported Models](SupportedModels.md) page for more information.
+  - Each model has a context window limited to a certain number of tokens. If the context window is exceeded, the model may not provide accurate responses or may fail to respond at all. See the [Supported Models](Supported-Models) page for more information.
 - **Physical Capabilities:** 
   - The core ROSA agent is limited to text-based interactions and cannot interact with the physical world. To enable physical interactions, you will need to create custom tools and prompts.
 - **Tool Limitations**: 
@@ -52,7 +52,7 @@ The FAQ section is split into various subsections based on the topic of the ques
 ---
 
 **Question:** How can I adapt ROSA for my ROS-based robot? <br>
-**Answer:** See the [Customizing ROSA](CustomizingROSA.md) and [Developer Documentation](DeveloperDocumentation.md) guides for information on adapting ROSA for your robot.
+**Answer:** See the [Custom Agents](Custom-Agents) and [Developer Documentation](Developer-Documentation) guides for information on adapting ROSA for your robot.
 
 
 ### Model FAQs
@@ -69,7 +69,7 @@ The FAQ section is split into various subsections based on the topic of the ques
 ### Safety and Guardrails
 
 **Question:** How can I ensure that ROSA does not perform unsafe actions? <br>
-**Answer:** You can add safety checks to your tools to ensure that ROSA does not perform unsafe actions. For example, you can check the validity of the parameters passed to the tool or add constraints to limit the actions that ROSA can take. See the [Customizing ROSA](CustomizingROSA.md) guide for more information on adding safety checks to your tools.
+**Answer:** You can add safety checks to your tools to ensure that ROSA does not perform unsafe actions. For example, you can check the validity of the parameters passed to the tool or add constraints to limit the actions that ROSA can take. See the [Custom Agents](Custom-Agents) guide for more information on adding safety checks to your tools.
 
 ---
 
@@ -79,5 +79,5 @@ The FAQ section is split into various subsections based on the topic of the ques
 ---
 
 **Question:** How can I ensure that ROSA does not perform actions that are outside the robot's capabilities? <br>
-**Answer:** You can add constraints to your tools to ensure that ROSA does not perform actions that are outside the robot's capabilities. For example, you can check the robot's battery level or the availability of certain hardware components before executing a tool. See the [Customizing ROSA](CustomizingROSA.md) and [Developer Documentation](DeveloperDocumentation.md) guides for more information on adding constraints to your tools.
+**Answer:** You can add constraints to your tools to ensure that ROSA does not perform actions that are outside the robot's capabilities. For example, you can check the robot's battery level or the availability of certain hardware components before executing a tool. See the [Custom Agents](Custom-Agents) and [Developer Documentation](Developer-Documentation) guides for more information on adding constraints to your tools.
 
