@@ -45,5 +45,5 @@ prompts = RobotSystemPrompts(
 )
 
 llm = get_your_llm_here()
-rosa = ROSA(ros_version=1, llm=llm, tools=[move_forward])
+rosa = ROSA(ros_version=1, llm=llm, tools=[move_forward], prompts=prompts)
 rosa.invoke("Move forward by 2 units.")
