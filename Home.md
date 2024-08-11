@@ -3,9 +3,9 @@ Welcome to the ROSA wiki! This wiki contains documentation and guides for the RO
 [//]: # (Table of contents)
 ## Table of Contents
 - [FAQ](#frequently-asked-questions-faq)
-- [Developer Documentation](DeveloperDocumentation.md)
-- [Customizing ROSA](CustomizingROSA.md)
-- [Model Support](SupportedModels.md)
+- [Developer Documentation](https://github.com/nasa-jpl/rosa/wiki/Developer-Documentation)
+- [Custom Agents](https://github.com/nasa-jpl/rosa/wiki/Custom-Agents)
+- [Supported Models](https://github.com/nasa-jpl/rosa/wiki/Supported-Models)
 
 
 ## Frequently Asked Questions (FAQ)
