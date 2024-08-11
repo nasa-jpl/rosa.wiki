@@ -14,7 +14,7 @@ There are two methods for adding tools to ROSA:
 The first method is recommended if you have a small number of tools, while the second method is recommended if you have
 a large number of tools or if you want to organize your tools into separate packages.
 
-**Hint:** check `src/turtle_agent/scripts/turtle_agent.py` for examples on how to use both methods.
+**Hint:** check [`src/turtle_agent/scripts/turtle_agent.py`](https://github.com/nasa-jpl/rosa/blob/main/src/turtle_agent/scripts/turtle_agent.py) for examples on how to use both methods.
 
 See [Developer Documentation](Developer-Documentation) for best practices on creating `@tool` functions.
 
