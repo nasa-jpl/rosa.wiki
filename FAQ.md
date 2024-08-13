@@ -8,7 +8,7 @@ The FAQ is split into the following sections:
 ### General ROSA FAQs
 
 **Question:** What are the benefits of using AI Agents like ROSA? <br>
-**Answer:** AI agents like ROSA can help robots interact with humans more effectively by providing natural language understanding and generation capabilities. This can improve the user experience and make it easier for non-experts to interact with robots.
+**Answer:** AI agents like ROSA can help humans interact with robots more effectively by providing natural language understanding and generation capabilities. This can improve the user experience and make it easier for non-experts to interact with robots. Additionally, ROSA can be used to automate many of the tedious tasks and procedures needed to effectively develop, diagnose, debug, and troubleshoot complex robotic systems.
 
 ---
 
