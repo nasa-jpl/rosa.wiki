@@ -23,6 +23,16 @@ The FAQ section is split into various subsections based on the topic of the ques
 
 ---
 
+**Question:** What’s the major advantage of using a tool like this over just copy-pasting some files into or asking such questions to, say, ChatGPT? Is it just easier since it can talk to the running ROS system directly or do the custom plugins provide something you couldn’t achieve ‘manually’?
+
+**Answer:** ROSA provides several advantages over traditional chat services like ChatGPT.
+
+First, the agent can select from a diverse set of tools to address a query. It can utilize multiple tools simultaneously and even execute them in parallel. The responses are then synthesized into a final result, or the agent can continue employing additional tools if the query hasn’t been fully resolved. This is enabled by its “reasoning - action - observation” loop.
+
+You can also integrate custom tools for tasks beyond information retrieval. For instance, we’ve developed a custom ROSA-Spot agent that can sit, stand, and even walk around. We’ve essentially equipped ROSA with the same control capabilities you’d have using an Xbox controller, with safety measures in place to mitigate any risks of unwanted behavior. You can instruct it to “stand up, walk forward and to the left about 3 meters, then sit down,” and it will execute the command. ([short demo video attached to this post](https://x.com/RobRoyce_/status/1822682343532052927))
+
+---
+
 **Question:** How can I get started with ROSA? <br>
 **Answer:** To get started with ROSA, see the [Developer Documentation](Developer-Documentation) for instructions on installing ROSA and creating `@tool` functions. You can also refer to the [Custom Agents](Custom-Agents) guide for information on adapting ROSA for your robot.
 
