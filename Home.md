@@ -1,4 +1,4 @@
-Welcome to the ROSA wiki! This wiki contains documentation and guides for the ROSA project. 
+Welcome to the ROSA wiki!
 
 [//]: # (Table of contents)
 ## Table of Contents
