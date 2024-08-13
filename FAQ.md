@@ -1,11 +1,10 @@
-The FAQ is split into the following sections:
-
-- [General ROSA FAQs](#general-rosa-faqs)
-- [Model FAQs](#model-faqs)
+Table of Contents
+- [General ROSA Questions](#general-rosa-questions)
+- [AI Model Questions](#ai-model-questions)
 - [Safety and Guardrails](#safety-and-guardrails)
 
 
-### General ROSA FAQs
+# General ROSA Questions
 
 **Question:** What are the benefits of using AI Agents like ROSA? <br>
 **Answer:** AI agents like ROSA can help humans interact with robots more effectively by providing natural language understanding and generation capabilities. This can improve the user experience and make it easier for non-experts to interact with robots. Additionally, ROSA can be used to automate many of the tedious tasks and procedures needed to effectively develop, diagnose, debug, and troubleshoot complex robotic systems.
@@ -54,7 +53,7 @@ You can also integrate custom tools for tasks beyond information retrieval. For 
 **Answer:** See the [Custom Agents](Custom-Agents) and [Developer Documentation](Developer-Documentation) guides for information on adapting ROSA for your robot.
 
 
-### Model FAQs
+### AI Model Questions
 
 **Question:** Which LLM models are supported for use with ROSA? <br> 
 **Answer:** ROSA currently works with OpenAI and AzureOpenAI chat models.
