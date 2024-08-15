@@ -56,7 +56,7 @@ You can also integrate custom tools for tasks beyond information retrieval. For 
 ### AI Model Questions
 
 **Question:** Which LLM models are supported for use with ROSA? <br> 
-**Answer:** ROSA currently works with OpenAI and AzureOpenAI chat models.
+**Answer:** See the [Supported Models](Supported-Models) page.
 
 ---
 
