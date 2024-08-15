@@ -48,7 +48,7 @@ def descriptive_tool_name(param1: type1, param2: type2) -> str:
 
 
 ## Adding System Prompts
-System prompts are used to guide the behavior of the ROSA agent and provide context for its actions. 
+System prompts are used to guide ROSA's behavior and provide context for its actions. 
 The `RobotSystemPrompts` class contains attributes that describe the robot's identity, environment, and objectives. These prompts are used by the LLM to generate responses that are consistent with the robot's persona and capabilities.
 
 ### Attributes of the `RobotSystemPrompts` class
