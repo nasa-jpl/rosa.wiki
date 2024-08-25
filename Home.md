@@ -18,41 +18,42 @@ The FAQ section is split into various subsections based on the topic of the ques
 
 ### General ROSA FAQs
 
-**Question:** What are the benefits of using AI Agents like ROSA? <br>
-**Answer:** AI agents like ROSA can help robots interact with humans more effectively by providing natural language understanding and generation capabilities. This can improve the user experience and make it easier for non-experts to interact with robots.
+**Q: What are the primary advantages of utilizing AI agents like ROSA?**
+A: AI agents such as ROSA enhance human-robot interaction by providing advanced natural language processing capabilities. This improvement facilitates more intuitive communication between users and robots, particularly benefiting those without extensive technical expertise.
 
 ---
 
-**Question:** How can I get started with ROSA? <br>
-**Answer:** To get started with ROSA, see the [Developer Documentation](Developer-Documentation) for instructions on installing ROSA and creating `@tool` functions. You can also refer to the [Custom Agents](Custom-Agents) guide for information on adapting ROSA for your robot.
+**Q: How can I initiate my work with ROSA?**
+A: To begin working with ROSA, please consult our [Developer Documentation](Developer-Documentation) for detailed instructions on ROSA installation and `@tool` function creation. For information on customizing ROSA for your specific robotic system, refer to our [Custom Agents](Custom-Agents) guide.
 
 ---
 
-**Question:** Will robot-specific ROSA agents become available in the future? <br>
-**Answer:** Yes! We are working on creating robot-specific ROSA agents that are tailored to the capabilities and constraints of specific robots. In particular, we are focusing on agents for the robots listed below. Stay tuned for updates on these agents and their availability to the public.
+**Q: Are there plans to develop robot-specific ROSA agents in the future?**
+A: Indeed, we are actively developing ROSA agents tailored to the unique capabilities and constraints of specific robotic platforms. Our current focus is on creating agents for the following robots:
 - [Open Source Rover (OSR)](https://github.com/nasa-jpl/open-source-rover)
 - [Spot](https://www.bostondynamics.com/spot)
 - [TurtleBot](https://www.turtlebot.com/)
+We will provide updates on the development and public availability of these specialized agents as they progress.
 
 ---
 
-**Question:** What are ROSA's limitations? <br>
-**Answer:** ROSA has various limitations that can be grouped into the following categories:
-- **Model Limitations**: 
-  - ROSA may not work with all LLM models. See the [Supported Models](Supported-Models) page for more information.
-  - The chosen model may not understand certain ROS commands or may provide incorrect responses.
-  - Each model has a context window limited to a certain number of tokens. If the context window is exceeded, the model may not provide accurate responses or may fail to respond at all. See the [Supported Models](Supported-Models) page for more information.
-- **Physical Capabilities:** 
-  - The core ROSA agent is limited to text-based interactions and cannot interact with the physical world. To enable physical interactions, you will need to create custom tools and prompts.
+**Q: What are the current limitations of ROSA?**
+A: ROSA's limitations can be categorized as follows:
+- **Model Constraints**: 
+  - ROSA may not be compatible with all LLM models. For a comprehensive list of supported models, please refer to our [Supported Models](Supported-Models) page.
+  - The selected model may have limitations in understanding certain ROS commands or may occasionally provide inaccurate responses.
+  - Each model has a finite context window, limited to a specific number of tokens. Exceeding this limit may result in inaccurate or failed responses. For more details, consult our [Supported Models](Supported-Models) page.
+- **Physical Interaction Limitations**: 
+  - The core ROSA agent is designed for text-based interactions and does not have inherent capabilities for physical world interaction. To enable such interactions, custom tools and prompts must be implemented.
 - **Tool Limitations**: 
-  - The tools available to ROSA may not cover all possible ROS commands.
-  - The tools may not be able to handle all possible variations of ROS commands.
-  - Some tools might require additional parameters or context to function correctly.
+  - The current tool set may not encompass all possible ROS commands.
+  - Existing tools may not accommodate all variations of ROS commands.
+  - Some tools may require additional parameters or contextual information for proper functionality.
 
 ---
 
-**Question:** How can I adapt ROSA for my ROS-based robot? <br>
-**Answer:** See the [Custom Agents](Custom-Agents) and [Developer Documentation](Developer-Documentation) guides for information on adapting ROSA for your robot.
+**Q: How can I adapt ROSA for use with my ROS-based robotic system?**
+A: For comprehensive information on adapting ROSA to your specific robotic platform, please consult our [Custom Agents](Custom-Agents) and [Developer Documentation](Developer-Documentation) guides. These resources provide detailed instructions and best practices for customization.
 
 
 ### Model FAQs
