@@ -1,5 +1,3 @@
-# TurtleSim Demo with ROSA
-
 This guide will walk you through setting up and running the TurtleSim demo using the ROSA (Robot Operating System Agent) framework.
 
 ## Prerequisites
