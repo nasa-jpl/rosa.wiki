@@ -1,5 +1,3 @@
-> **Note: The following instructions are not complete and only work on the `feature/streaming` branch as of right now.**
-
 # Using ROSA's invoke and astream Methods
 
 The `ROSA` class provides two primary methods for interacting with the agent: `invoke` and `astream`. These methods allow you to send queries to the agent and receive responses, with different behaviors for synchronous and asynchronous operations.
@@ -25,6 +23,8 @@ print(response)
 
 
 ## astream Method
+
+> **Note: The `astream` method is not complete and only works on the `feature/streaming` branch. We should be getting this merged in quite soon.**
 
 The `astream` method is used for asynchronous, streaming interactions with the agent.
 
