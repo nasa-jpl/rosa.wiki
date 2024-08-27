@@ -2,7 +2,7 @@
 
 # Using ROSA's invoke and astream Methods
 
-The ROSA (Robot Operating System Agent) class provides two primary methods for interacting with the agent: `invoke` and `astream`. These methods allow you to send queries to the agent and receive responses, with different behaviors for synchronous and asynchronous operations.
+The `ROSA` class provides two primary methods for interacting with the agent: `invoke` and `astream`. These methods allow you to send queries to the agent and receive responses, with different behaviors for synchronous and asynchronous operations.
 
 ## invoke Method
 
