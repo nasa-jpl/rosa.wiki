@@ -29,8 +29,8 @@ This guide will walk you through setting up and running the TurtleSim demo using
      ```
    - The `get_llm` function in `llm.py` will use these variables with the `get_env_variable` function.
 
-   **Option B: Using OpenAI's ChatGPT**
-   - To use OpenAI's ChatGPT instead, modify the `get_llm` function in `src/turtle_agent/scripts/llm.py`:
+   **Option B: Using OpenAI's API**
+   - To use OpenAI's API instead of Azure, modify the `get_llm` function in `src/turtle_agent/scripts/llm.py`:
      ```python
      from langchain_openai import ChatOpenAI
 
