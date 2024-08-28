@@ -5,6 +5,7 @@ Welcome to the ROSA wiki!
 - [FAQ](https://github.com/nasa-jpl/rosa/wiki/FAQ)
 - [Developer Documentation](https://github.com/nasa-jpl/rosa/wiki/Developer-Documentation)
 - [Supported Models](https://github.com/nasa-jpl/rosa/wiki/Supported-Models)
+- [Feature Roadmap](https://github.com/nasa-jpl/rosa/wiki/Feature-Roadmap)
 
 ## Guides
 - [Configuring LLM Models](https://github.com/nasa-jpl/rosa/wiki/Model-Configuration)
