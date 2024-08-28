@@ -1,6 +1,6 @@
 ROSA supports both the OpenAI API and Azure OpenAI for its language model. Users can configure and pass either a [`ChatOpenAI`](https://python.langchain.com/v0.2/docs/integrations/chat/openai/) or [`AzureChatOpenAI`](https://python.langchain.com/v0.2/docs/integrations/chat/azure_chat_openai/) instance to the ROSA class. Here's an overview of how to set up and use these LLMs:
 
-## Using ChatOpenAI
+### Using ChatOpenAI
 
 To use the standard OpenAI API with the [`ChatOpenAI`](https://python.langchain.com/v0.2/docs/integrations/chat/openai/) model:
 
@@ -12,8 +12,12 @@ To use the standard OpenAI API with the [`ChatOpenAI`](https://python.langchain.
    from langchain_openai import ChatOpenAI
 
    openai_llm = ChatOpenAI(
-       model_name="gpt-4o",  # or your preferred model
-       openai_api_key="your_openai_api_key",
+       model_name="gpt-4",  # or your preferred model
+       temperature=0,
+       max_tokens=None,
+       timeout=None,
+       max_retries=2,
+       openai_api_key="your_openai_api_key",  # You can also use an environment variable
    )
 
    # Pass the LLM to ROSA
@@ -36,9 +40,7 @@ To use the standard OpenAI API with the [`ChatOpenAI`](https://python.langchain.
    )
    ```
 
-> ⚠️ Ensure that you have the necessary environment variables set in your `.env` file or system environment. Always handle your API keys and secrets securely. ⚠️
-
-## Using AzureChatOpenAI
+### Using AzureChatOpenAI
 
 To use Azure OpenAI, you'll need to create an [`AzureChatOpenAI`](https://python.langchain.com/v0.2/docs/integrations/chat/azure_chat_openai/) instance with the appropriate configuration. There are two ways to set this up:
 
@@ -112,6 +114,10 @@ To use Azure OpenAI, you'll need to create an [`AzureChatOpenAI`](https://python
    rosa = ROSA(ros_version=2, llm=azure_llm, ...)
    ```
 
-Note: If you're using the turtle_agent demo, you can refer to the `rosa/src/turtle_agent/scripts/llm.py` file for an example of how to set up the LLM. However, when using ROSA in your own project, you have the flexibility to configure and pass the LLM instance directly to the ROSA class as shown in the examples above.
+Note: Ensure that you have the necessary environment variables set in your `.env` file or system environment. Always handle your API keys and secrets securely.
+
+For more detailed information on using these models, including advanced features like tool calling, streaming, and fine-tuning, refer to the official documentation:
+- [Azure OpenAI Documentation](https://python.langchain.com/v0.2/docs/integrations/chat/azure_chat_openai/)
+- [OpenAI Documentation](https://python.langchain.com/v0.2/docs/integrations/chat/openai/)
 
 Remember to handle your API keys and secrets securely, preferably using environment variables or a secure secret management system.
