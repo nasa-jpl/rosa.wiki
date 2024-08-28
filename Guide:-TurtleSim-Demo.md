@@ -2,6 +2,8 @@
 
 This guide will walk you through setting up and running the TurtleSim demo using the ROSA (Robot Operating System Agent) framework.
 
+https://github.com/user-attachments/assets/77b97014-6d2e-4123-8d0b-ea0916d93a4e
+
 ## Prerequisites
 
 - Docker (for running the demo script)
