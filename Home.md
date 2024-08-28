@@ -7,6 +7,7 @@ Welcome to the ROSA wiki!
 - [Supported Models](https://github.com/nasa-jpl/rosa/wiki/Supported-Models)
 
 ## Guides
+- [Configuring LLM Models](https://github.com/nasa-jpl/rosa/wiki/Model-Configuration)
 - [Synchronous vs. Streaming Responses](https://github.com/nasa-jpl/rosa/wiki/Guide:-Synchronous-vs.-Streaming-Responses)
-- [Custom Agents](https://github.com/nasa-jpl/rosa/wiki/Custom-Agents)
+- [Creating Custom Agents](https://github.com/nasa-jpl/rosa/wiki/Custom-Agents)
 - [TurtleSim Demo](https://github.com/nasa-jpl/rosa/wiki/Guide:-TurtleSim-Demo)
