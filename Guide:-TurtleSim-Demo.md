@@ -1,3 +1,5 @@
+# TurtleSim Demo with ROSA
+
 This guide will walk you through setting up and running the TurtleSim demo using the ROSA (Robot Operating System Agent) framework.
 
 ## Prerequisites
@@ -12,39 +14,14 @@ This guide will walk you through setting up and running the TurtleSim demo using
    cd rosa
    ```
 
-2. Configure the LLM in `src/turtle_agent/scripts/llm.py`:
+2. Configure the LLM:
+   
+   ROSA supports both OpenAI API and Azure OpenAI. Follow the instructions in the [Model Configuration](Model-Configuration.md) guide to set up your preferred LLM.
 
-   **Option A: Using AzureChatOpenAI (Default Configuration)**
-   - If you're using Azure OpenAI, you'll need to set up the following environment variables in the `rosa/.env` file:
-     ```
-     APIM_SUBSCRIPTION_KEY=your_subscription_key
-     AZURE_TENANT_ID=your_tenant_id
-     AZURE_CLIENT_ID=your_client_id
-     AZURE_CLIENT_SECRET=your_client_secret
-     DEPLOYMENT_ID=your_deployment_id
-     API_VERSION=your_api_version
-     API_ENDPOINT=your_api_endpoint
-     ```
-   - The `get_llm` function in `llm.py` will use these variables with the `get_env_variable` function.
+   - For OpenAI API, you'll need to set the `OPENAI_API_KEY` in your `.env` file.
+   - For Azure OpenAI, you'll need to set several environment variables as described in the guide.
 
-   **Option B: Using OpenAI's API**
-   - To use OpenAI's API instead of Azure, modify the `get_llm` function in `src/turtle_agent/scripts/llm.py`:
-     ```python
-     from langchain_openai import ChatOpenAI
-
-     def get_llm(streaming: bool = False):
-         return ChatOpenAI(
-             model_name="gpt-4o",  # or your preferred model
-             streaming=streaming,
-             openai_api_key=get_env_variable("OPENAI_API_KEY")
-         )
-     ```
-   - In the `rosa/.env` file, set the OPENAI_API_KEY:
-     ```
-     OPENAI_API_KEY=your_openai_api_key
-     ```
-
-   Choose the option that best fits your setup and preferences.
+   Make sure to create the appropriate LLM instance (either `ChatOpenAI` or `AzureChatOpenAI`) and pass it to the ROSA instance in your code.
 
 3. Run the demo script:
    ```
@@ -85,7 +62,7 @@ You can also use the following commands:
 
 ## Troubleshooting
 
-- If you encounter environment variable errors, make sure all required variables are set in your `.env` file or system environment.
+- If you encounter environment variable errors, make sure all required variables are set in your `.env` file or system environment as described in the [Model Configuration](Model-Configuration.md) guide.
 - For ROS-related issues, check that your ROS environment is properly set up and the ROS master is running.
 - If you're having trouble with the LLM, verify your API keys and endpoints are correct and that you have the necessary permissions.
 
