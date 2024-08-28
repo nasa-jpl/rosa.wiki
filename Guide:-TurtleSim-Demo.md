@@ -2,6 +2,8 @@
 
 This guide will walk you through setting up and running the TurtleSim demo using the ROSA (Robot Operating System Agent) framework.
 
+> **Important:** the TurtleSim demo currently supports ROS1 only. Check back later for a ROS2 implementation. In the meantime, you can run the ROS1 version in Docker, no need to mess up your existing ROS2 installation!
+
 https://github.com/user-attachments/assets/77b97014-6d2e-4123-8d0b-ea0916d93a4e
 
 ## Prerequisites
