@@ -1,3 +1,5 @@
+## LLM Configuration
+
 ROSA supports both the OpenAI API and Azure OpenAI for its language model. Users can configure and pass either a [`ChatOpenAI`](https://python.langchain.com/v0.2/docs/integrations/chat/openai/) or [`AzureChatOpenAI`](https://python.langchain.com/v0.2/docs/integrations/chat/azure_chat_openai/) instance to the ROSA class. Here's an overview of how to set up and use these LLMs:
 
 ### Using ChatOpenAI
@@ -6,10 +8,21 @@ To use the standard OpenAI API with the [`ChatOpenAI`](https://python.langchain.
 
 1. Ensure you have your OpenAI API key.
 
-2. Create a `ChatOpenAI` instance:
+2. Set up your environment variable:
+   
+   Add the following to your `.env` file or set it in your system environment:
+   ```
+   OPENAI_API_KEY=your_openai_api_key
+   ```
+
+3. Create a `ChatOpenAI` instance:
 
    ```python
+   import os
+   from dotenv import load_dotenv
    from langchain_openai import ChatOpenAI
+
+   load_dotenv()  # This loads the variables from .env file
 
    openai_llm = ChatOpenAI(
        model_name="gpt-4",  # or your preferred model
@@ -17,14 +30,14 @@ To use the standard OpenAI API with the [`ChatOpenAI`](https://python.langchain.
        max_tokens=None,
        timeout=None,
        max_retries=2,
-       openai_api_key="your_openai_api_key",  # You can also use an environment variable
+       openai_api_key=os.getenv("OPENAI_API_KEY"),  # Using environment variable
    )
 
    # Pass the LLM to ROSA
    rosa_instance = ROSA(ros_version=2, llm=openai_llm, ...)
    ```
 
-3. Additional Configuration Options:
+4. Additional Configuration Options:
    - `temperature`: Controls randomness (0.0 to 2.0, default 0.7).
    - `max_tokens`: Limits the response length.
    - `request_timeout`: Sets timeout for API requests.
@@ -33,7 +46,7 @@ To use the standard OpenAI API with the [`ChatOpenAI`](https://python.langchain.
    ```python
    openai_llm = ChatOpenAI(
        model_name="gpt-4",
-       openai_api_key="your_openai_api_key",
+       openai_api_key=os.getenv("OPENAI_API_KEY"),
        temperature=0.2,
        max_tokens=512,
        request_timeout=60,
@@ -54,6 +67,8 @@ To use Azure OpenAI, you'll need to create an [`AzureChatOpenAI`](https://python
    - `DEPLOYMENT_ID`
    - `API_VERSION`
    - `API_ENDPOINT`
+
+   Add these to your `.env` file or set them in your system environment.
 
    ```python
    import os
@@ -95,6 +110,8 @@ To use Azure OpenAI, you'll need to create an [`AzureChatOpenAI`](https://python
    - `AZURE_OPENAI_API_KEY`
    - `DEPLOYMENT_ID`
    - `API_ENDPOINT`
+
+   Add these to your `.env` file or set them in your system environment.
 
    ```python
    import os
