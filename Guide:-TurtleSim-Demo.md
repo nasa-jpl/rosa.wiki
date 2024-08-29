@@ -38,15 +38,6 @@ https://github.com/user-attachments/assets/77b97014-6d2e-4123-8d0b-ea0916d93a4e
    ```
    catkin build && source devel/setup.bash && roslaunch turtle_agent agent.launch
    ```
-   The `agent.launch` file allows you to configure the streaming parameter:
-   ```xml
-   <arg name="streaming" default="true" />
-   ```
-   Set this to `false` if you prefer non-streaming responses:
-
-   ```
-   roslaunch turtle_agent agent.launch streaming:=false
-   ```
 
 ## Usage
 
