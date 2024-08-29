@@ -21,7 +21,7 @@
 
 ROSA is designed to enhance any ROS1 or ROS2-based robot. We are developing specialized agents for key platforms:
 
-- [x] [TurtleSim](http://wiki.ros.org/turtlesim): Optimized control for the standard ROS tutorial robot ([turtle_agent](src/turtle_agent))
+- [x] [TurtleSim](http://wiki.ros.org/turtlesim): Optimized control for the standard ROS tutorial robot ([turtle_agent](https://github.com/nasa-jpl/rosa/tree/main/src/turtle_agent/scripts))
 - [ ] [NASA JPL Open Source Rover](https://github.com/nasa-jpl/open-source-rover): Advanced exploration capabilities
 - [ ] [TurtleBot](https://www.turtlebot.com/): Comprehensive support for this versatile research platform
 - [ ] [Boston Dynamics Spot](https://bostondynamics.com/products/spot/): Specialized control for advanced quadruped operations
