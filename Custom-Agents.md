@@ -8,7 +8,7 @@ with the robot and the ROS environment, while the prompts are used to guide the 
 
 ## Adding Tools
 There are two methods for adding tools to ROSA:
-1. Pass in a list of @tool functions using the `tools` parameter.
+1. Pass in a list of `@tool` functions or `Tool` objects using the `tools` parameter.
 2. Pass in a list of Python packages containing @tool functions using the `tool_packages` parameter.
 
 The first method is recommended if you have a small number of tools, while the second method is recommended if you have
