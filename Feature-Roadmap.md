@@ -11,6 +11,8 @@
 
 ### Upcoming Developments
 
+- [ ] Support for local models, including `llama3.1`
+- [ ] Additional LLM integrations (`claude-3.5-sonnet`, `gemini-1.5`, etc.)
 - [ ] Multi-Modal Perception: Implement advanced vision and scene understanding capabilities
 - [ ] Web-Based Interface: Develop a responsive UI with voice command functionality
 - [ ] Enhanced Human-Robot Interaction: Integrate text and speech modalities for fluid communication
