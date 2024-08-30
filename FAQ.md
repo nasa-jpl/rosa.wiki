@@ -40,7 +40,8 @@ rosa = ROSA(ros_version=1, llm=llm)
 rosa.invoke("Your query here")
 ```
 
-For more detailed instructions, refer to the [Developer Documentation](Developer-Documentation) and the [Model Configuration](https://github.com/nasa-jpl/rosa/wiki/Model-Configuration) wiki page.
+> [!Tip]
+> For more detailed instructions, refer to the [Developer Documentation](Developer-Documentation) and the [Model Configuration](https://github.com/nasa-jpl/rosa/wiki/Model-Configuration) wiki page.
 
 ---
 
@@ -75,7 +76,8 @@ For more detailed instructions, refer to the [Developer Documentation](Developer
 3. Create custom prompts using the `RobotSystemPrompts` class to provide context about your robot.
 4. Implement safety checks and constraints for your robot's specific needs.
 
-For detailed information, see the [Custom Agents](Custom-Agents) and [Developer Documentation](Developer-Documentation) guides.
+> [!Tip]
+> For detailed information, see the [Custom Agents](Custom-Agents) and [Developer Documentation](Developer-Documentation) guides.
 
 ### AI Model Questions
 
@@ -85,7 +87,8 @@ For detailed information, see the [Custom Agents](Custom-Agents) and [Developer 
 - Azure OpenAI models
 - Local models (e.g., using Ollama)
 
-For a complete list and configuration details, see the [Supported Models](Supported-Models) page.
+> [!Tip]
+> For a complete list and configuration details, see the [Supported Models](Supported-Models) page.
 
 ---
 
@@ -102,7 +105,8 @@ For a complete list and configuration details, see the [Supported Models](Suppor
 3. Implement constraints in your tools to check the robot's state (e.g., battery level) before executing actions.
 4. Utilize the `RobotSystemPrompts` class to provide clear instructions and constraints for your robot.
 
-See the [Custom Agents](Custom-Agents) guide for more information on implementing safety measures.
+> [!Tip]
+> See the [Custom Agents](Custom-Agents) guide for more information on implementing safety measures.
 
 ---
 
@@ -128,7 +132,8 @@ This blacklist is automatically passed to all tools registered with ROSA, preven
 2. Use the `RobotSystemPrompts` class to provide clear information about the robot's capabilities and limitations.
 3. Add safety checks in your tools to validate parameters and prevent actions that could damage the robot.
 
-Refer to the [Custom Agents](Custom-Agents) and [Developer Documentation](Developer-Documentation) guides for detailed implementation strategies.
+> [!Tip]
+> Refer to the [Custom Agents](Custom-Agents) and [Developer Documentation](Developer-Documentation) guides for detailed implementation strategies.
 
 ### Development and Customization
 
@@ -152,7 +157,8 @@ rosa = ROSA(
 )
 ```
 
-For more details, see the [Developer Documentation](Developer-Documentation) guide.
+> [!Tip]
+> For more details, see the [Developer Documentation](Developer-Documentation) guide.
 
 ---
 
@@ -168,6 +174,7 @@ rosa_ros1 = ROSA(ros_version=1, llm=your_llm)
 rosa_ros2 = ROSA(ros_version=2, llm=your_llm)
 ```
 
+> [!Note]
 ROSA will automatically use the appropriate tools and commands for the specified ROS version.
 
 ---
@@ -193,4 +200,5 @@ rosa = ROSA(ros_version=2, llm=your_llm, prompts=robot_prompts)
 2. Implement custom tools specific to your robot's capabilities.
 3. Add safety checks and constraints to your custom tools.
 
-For more information, see the [Custom Agents](Custom-Agents) guide.
+> [!Tip]
+> For more information, see the [Custom Agents](Custom-Agents) guide.
