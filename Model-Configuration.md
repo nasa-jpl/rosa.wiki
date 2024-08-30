@@ -1,4 +1,4 @@
-ROSA supports both the OpenAI API and Azure OpenAI for its language model. Users can configure and pass either a [`ChatOpenAI`](https://python.langchain.com/v0.2/docs/integrations/chat/openai/) or [`AzureChatOpenAI`](https://python.langchain.com/v0.2/docs/integrations/chat/azure_chat_openai/) instance to the ROSA class. Here's an overview of how to set up and use these LLMs:
+ROSA supports both the OpenAI API and Azure OpenAI for its language model. Users can configure and pass either a [`ChatOpenAI`](https://python.langchain.com/v0.2/docs/integrations/chat/openai/), a [`AzureChatOpenAI`](https://python.langchain.com/v0.2/docs/integrations/chat/azure_chat_openai/) instance, or a [`ChatOllama`](https://python.langchain.com/v0.2/docs/integrations/chat/ollama/) instance to the ROSA class. Here's an overview of how to set up and use these LLMs:
 
 ### Using ChatOpenAI
 
@@ -113,10 +113,50 @@ To use Azure OpenAI, you'll need to create an [`AzureChatOpenAI`](https://python
    rosa = ROSA(ros_version=2, llm=azure_llm, ...)
    ```
 
+### Using ChatOllama
+
+To use Ollama with the [`ChatOllama`](https://python.langchain.com/docs/integrations/chat/ollama) model:
+
+1. Ensure you have Ollama installed and running on your system.
+
+2. Create a `ChatOllama` instance:
+
+   ```python
+   from langchain_ollama import ChatOllama
+
+   ollama_llm = ChatOllama(
+       model="llama3.1",  # or your preferred model
+       temperature=0,
+       num_ctx=4096,  # adjust based on your model's context window
+   )
+
+   # Pass the LLM to ROSA
+   rosa_instance = ROSA(ros_version=2, llm=ollama_llm, ...)
+   ```
+
+   You can customize the `ChatOllama` instance with additional parameters:
+   - `base_url`: The base URL of your Ollama instance (default is "http://localhost:11434")
+   - `callback_manager`: A callback manager for handling events
+   - `verbose`: Whether to print verbose output
+
+3. If you're running Ollama on a different machine or port, specify the `base_url`:
+
+   ```python
+   ollama_llm = ChatOllama(
+       model="llama3.1",
+       base_url="http://your-ollama-server:11434",
+       # ... other parameters ...
+   )
+   ```
+
+> [!Important]
+> Ollama runs locally on your machine, so you don't need to set up API keys or environment variables. However, ensure that you have sufficient system resources to run your chosen model.
+
 Note: Ensure that you have the necessary environment variables set in your `.env` file or system environment. Always handle your API keys and secrets securely.
 
 For more detailed information on using these models, including advanced features like tool calling, streaming, and fine-tuning, refer to the official documentation:
 - [Azure OpenAI Documentation](https://python.langchain.com/v0.2/docs/integrations/chat/azure_chat_openai/)
 - [OpenAI Documentation](https://python.langchain.com/v0.2/docs/integrations/chat/openai/)
+- [Ollama Documentation](https://python.langchain.com/v0.2/docs/integrations/chat/ollama/)
 
 Remember to handle your API keys and secrets securely, preferably using environment variables or a secure secret management system.
