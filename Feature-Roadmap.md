@@ -15,7 +15,7 @@
 - [ ] Web-Based Interface: Develop a responsive UI with voice command functionality
 - [ ] Enhanced Human-Robot Interaction: Integrate text and speech modalities for fluid communication
 
-## Platform-Specific Optimizations
+## Platform-Specific Agents
 
 ROSA is designed to enhance any ROS1 or ROS2-based robot. We are developing specialized agents for key platforms:
 
