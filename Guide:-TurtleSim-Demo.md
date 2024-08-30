@@ -7,7 +7,8 @@ https://github.com/user-attachments/assets/77b97014-6d2e-4123-8d0b-ea0916d93a4e
 
 ## Prerequisites
 
-- Docker (for running the demo script)
+- Docker
+- X11 server (for GUI support)
 
 ## Setup
 
@@ -21,10 +22,8 @@ https://github.com/user-attachments/assets/77b97014-6d2e-4123-8d0b-ea0916d93a4e
    
    ROSA supports both OpenAI API and Azure OpenAI. Follow the instructions in the [Model Configuration](https://github.com/nasa-jpl/rosa/wiki/Model-Configuration) guide to set up your preferred LLM.
 
-   - For OpenAI API, you'll need to set the `OPENAI_API_KEY` in your `.env` file.
-   - For Azure OpenAI, you'll need to set several environment variables as described in the guide.
-
-   Make sure to create the appropriate LLM instance (either `ChatOpenAI` or `AzureChatOpenAI`) and pass it to the ROSA instance in your code.
+   - For OpenAI API, set the `OPENAI_API_KEY` in your `.env` file.
+   - For Azure OpenAI, set the required environment variables as described in the guide.
 
 3. Run the demo script:
    ```
@@ -32,9 +31,14 @@ https://github.com/user-attachments/assets/77b97014-6d2e-4123-8d0b-ea0916d93a4e
    ```
    This script sets up the necessary Docker environment for running the TurtleSim.
 
-4. Build and start the turtle agent:
+4. Once inside the Docker container, build and start the turtle agent:
    ```
-   catkin build && source devel/setup.bash && roslaunch turtle_agent agent.launch
+   start
+   ```
+
+   You can enable streaming mode by passing the `streaming` argument:
+   ```
+   start streaming:=true
    ```
 
 ## Usage
@@ -45,19 +49,26 @@ Once the agent is running, you can interact with it using natural language comma
 - "Show me how to move the turtle forward."
 - "Draw a 5-point star using the turtle."
 - "Teleport to (3, 3) and draw a small hexagon."
-- "Give me a list of ROS nodes and their topics."
+- "Give me a list of nodes, topics, services, params, and log files."
 - "Change the background color to light blue and the pen color to red."
 
 You can also use the following commands:
 - `help`: Display help information
 - `examples`: Choose from a list of example queries
 - `clear`: Clear the chat history
+- `info`: Show details about tool usage and events (available after a query in streaming mode)
 - `exit`: Exit the agent
+
+## Features
+
+- Streaming mode: See the agent's response in real-time
+- Tool usage information: Get insights into how the agent arrived at its answer
+- Custom tools: The agent includes a "cool_turtle_tool" and a "blast_off" tool for fun interactions
 
 ## Troubleshooting
 
-- If you encounter environment variable errors, make sure all required variables are set in your `.env` file or system environment as described in the [Model Configuration](https://github.com/nasa-jpl/rosa/wiki/Model-Configuration) guide.
-- For ROS-related issues, check that your ROS environment is properly set up and the ROS master is running.
+- If you encounter X11 forwarding issues, make sure your X11 server is running and properly configured.
+- For ROS-related issues, check that the ROS environment is properly set up within the Docker container.
 - If you're having trouble with the LLM, verify your API keys and endpoints are correct and that you have the necessary permissions.
 
 For more detailed information, refer to the [ROSA documentation](https://github.com/nasa-jpl/rosa/wiki) and the [ROS TurtleSim tutorials](http://wiki.ros.org/turtlesim/Tutorials).
