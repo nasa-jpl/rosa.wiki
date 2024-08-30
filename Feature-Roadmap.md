@@ -1,6 +1,4 @@
-## ROSA: Advancing Robotics Interaction
-
-### Core Capabilities
+## Core Capabilities
 
 - [x] Dual ROS Compatibility: Full support for ROS1 and ROS2 ecosystems
 - [x] Intelligent Reporting: Generate comprehensive system reports using adaptive templates
@@ -9,7 +7,7 @@
 - [x] TurtleSim Integration: Seamless control of the TurtleSim environment
 - [x] Modular Architecture: Easily extend ROSA's functionality for custom robotic applications
 
-### Upcoming Developments
+## Upcoming Developments
 
 - [ ] Support for local models, including `llama3.1`
 - [ ] Additional LLM integrations (`claude-3.5-sonnet`, `gemini-1.5`, etc.)
@@ -17,7 +15,7 @@
 - [ ] Web-Based Interface: Develop a responsive UI with voice command functionality
 - [ ] Enhanced Human-Robot Interaction: Integrate text and speech modalities for fluid communication
 
-### Platform-Specific Optimizations
+## Platform-Specific Optimizations
 
 ROSA is designed to enhance any ROS1 or ROS2-based robot. We are developing specialized agents for key platforms:
 
