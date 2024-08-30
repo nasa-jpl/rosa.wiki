@@ -20,10 +20,12 @@ https://github.com/user-attachments/assets/77b97014-6d2e-4123-8d0b-ea0916d93a4e
 
 2. Configure the LLM:
    
-   ROSA supports both OpenAI API and Azure OpenAI. Follow the instructions in the [Model Configuration](https://github.com/nasa-jpl/rosa/wiki/Model-Configuration) guide to set up your preferred LLM.
+   ROSA-TurtleSim supports both OpenAI API and Azure OpenAI. The LLM configuration is handled in the [`rosa/src/turtle_agent/scripts/llm.py`](https://github.com/nasa-jpl/rosa/blob/main/src/turtle_agent/scripts/llm.py) file.
 
    - For OpenAI API, set the `OPENAI_API_KEY` in your `.env` file.
-   - For Azure OpenAI, set the required environment variables as described in the guide.
+   - For Azure OpenAI, set the required environment variables as specified in the `llm.py` file.
+
+   For more detailed instructions, refer to the [Model Configuration](https://github.com/nasa-jpl/rosa/wiki/Model-Configuration) guide.
 
 3. Run the demo script:
    ```
