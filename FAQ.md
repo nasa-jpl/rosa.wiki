@@ -2,7 +2,7 @@ Table of Contents
 - [General ROSA Questions](#general-rosa-questions)
 - [AI Model Questions](#ai-model-questions)
 - [Safety and Guardrails](#safety-and-guardrails)
-
+- [Development and Customization](#development-and-customization)
 
 # General ROSA Questions
 
@@ -11,18 +11,36 @@ Table of Contents
 
 ---
 
-**Question:** What’s the major advantage of using a tool like this over just copy-pasting some files into or asking such questions to, say, ChatGPT? Is it just easier since it can talk to the running ROS system directly or do the custom plugins provide something you couldn’t achieve ‘manually’?
+**Question:** What's the major advantage of using a tool like this over just copy-pasting some files into or asking such questions to, say, ChatGPT? Is it just easier since it can talk to the running ROS system directly or do the custom plugins provide something you couldn't achieve 'manually'?
 
-**Answer:** ROSA provides several advantages over traditional chat services like ChatGPT.
+**Answer:** ROSA provides several advantages over traditional chat services like ChatGPT:
 
-First, the agent can select from a diverse set of tools to address a query. It can utilize multiple tools simultaneously and even execute them in parallel. The responses are then synthesized into a final result, or the agent can continue employing additional tools if the query hasn’t been fully resolved. This is enabled by its “reasoning - action - observation” loop.
-
-You can also integrate custom tools for tasks beyond information retrieval. For instance, we’ve developed a custom ROSA-Spot agent that can sit, stand, and even walk around. We’ve essentially equipped ROSA with the same control capabilities you’d have using an Xbox controller, with safety measures in place to mitigate any risks of unwanted behavior. You can instruct it to “stand up, walk forward and to the left about 3 meters, then sit down,” and it will execute the command. ([short demo video attached to this post](https://x.com/RobRoyce_/status/1822682343532052927))
+1. Direct ROS Integration: ROSA can interact directly with the running ROS system, providing real-time information and control.
+2. Tool Selection and Parallel Execution: The agent can select from multiple tools, use them simultaneously, and even execute them in parallel.
+3. Reasoning-Action-Observation Loop: ROSA employs a loop that allows it to reason about a query, take actions, observe results, and continue using tools if needed.
+4. Custom Tools: You can integrate custom tools for tasks beyond information retrieval, such as robot control (e.g., the ROSA-Spot agent that can control a Spot robot).
+5. Safety Measures: ROSA includes built-in safety checks and constraints to mitigate risks of unwanted behavior.
+6. Context Awareness: ROSA maintains awareness of the specific robot and environment it's working with, thanks to custom prompts and system instructions.
 
 ---
 
 **Question:** How can I get started with ROSA? <br>
-**Answer:** To get started with ROSA, see the [Developer Documentation](Developer-Documentation) for instructions on installing ROSA and creating `@tool` functions. You can also refer to the [Custom Agents](Custom-Agents) guide for information on adapting ROSA for your robot.
+**Answer:** To get started with ROSA:
+
+1. Ensure you have Python 3.9+ and ROS Noetic or higher installed.
+2. Install ROSA using pip: `pip3 install jpl-rosa`
+3. Set up your preferred LLM (e.g., OpenAI, Azure OpenAI, or a local model).
+4. Create a ROSA instance in your Python script:
+
+```python
+from rosa import ROSA
+
+llm = get_your_llm_here()
+rosa = ROSA(ros_version=1, llm=llm)
+rosa.invoke("Your query here")
+```
+
+For more detailed instructions, refer to the [Developer Documentation](Developer-Documentation) and the [Model Configuration](https://github.com/nasa-jpl/rosa/wiki/Model-Configuration) wiki page.
 
 ---
 
@@ -39,7 +57,7 @@ You can also integrate custom tools for tasks beyond information retrieval. For 
 - **Model Limitations**: 
   - ROSA may not work with all LLM models. See the [Supported Models](Supported-Models) page for more information.
   - The chosen model may not understand certain ROS commands or may provide incorrect responses.
-  - Each model has a context window limited to a certain number of tokens. If the context window is exceeded, the model may not provide accurate responses or may fail to respond at all. See the [Supported Models](Supported-Models) page for more information.
+  - Each model has a context window limited to a certain number of tokens. If the context window is exceeded, the model may not provide accurate responses or may fail to respond at all.
 - **Physical Capabilities:** 
   - The core ROSA agent is limited to text-based interactions and cannot interact with the physical world. To enable physical interactions, you will need to create custom tools and prompts.
 - **Tool Limitations**: 
@@ -50,31 +68,129 @@ You can also integrate custom tools for tasks beyond information retrieval. For 
 ---
 
 **Question:** How can I adapt ROSA for my ROS-based robot? <br>
-**Answer:** See the [Custom Agents](Custom-Agents) and [Developer Documentation](Developer-Documentation) guides for information on adapting ROSA for your robot.
+**Answer:** To adapt ROSA for your robot:
 
+1. Create a custom agent by inheriting from the `ROSA` class or creating a new instance with custom parameters.
+2. Add custom tools specific to your robot's capabilities.
+3. Create custom prompts using the `RobotSystemPrompts` class to provide context about your robot.
+4. Implement safety checks and constraints for your robot's specific needs.
+
+For detailed information, see the [Custom Agents](Custom-Agents) and [Developer Documentation](Developer-Documentation) guides.
 
 ### AI Model Questions
 
 **Question:** Which LLM models are supported for use with ROSA? <br> 
-**Answer:** See the [Supported Models](Supported-Models) page.
+**Answer:** ROSA supports various LLM models, including:
+- OpenAI models (e.g., GPT-3.5, GPT-4)
+- Azure OpenAI models
+- Local models (e.g., using Ollama)
+
+For a complete list and configuration details, see the [Supported Models](Supported-Models) page.
 
 ---
 
 **Question:** Which model do you recommend using? <br>
-**Answer:** We recommend using GPT-4o due to its balance of low-cost and strong reasoning abilities.
-
+**Answer:** We recommend using GPT-4o due to its strong reasoning abilities and performance. However, the choice of model may depend on your specific needs, budget, and privacy requirements. For local deployment or increased privacy, consider using a local model through Ollama.
 
 ### Safety and Guardrails
 
 **Question:** How can I ensure that ROSA does not perform unsafe actions? <br>
-**Answer:** You can add safety checks to your tools to ensure that ROSA does not perform unsafe actions. For example, you can check the validity of the parameters passed to the tool or add constraints to limit the actions that ROSA can take. See the [Custom Agents](Custom-Agents) guide for more information on adding safety checks to your tools.
+**Answer:** To ensure ROSA's safety:
+
+1. Add safety checks to your custom tools to validate parameters and limit actions.
+2. Use the global retrieval filter (blacklist) to prevent access to sensitive topics, nodes, or services.
+3. Implement constraints in your tools to check the robot's state (e.g., battery level) before executing actions.
+4. Utilize the `RobotSystemPrompts` class to provide clear instructions and constraints for your robot.
+
+See the [Custom Agents](Custom-Agents) guide for more information on implementing safety measures.
 
 ---
 
 **Question:** How can I prevent ROSA from using certain topics, nodes, services, logs, etc. that match a certain pattern? <br>
-**Answer:** ROSA implements a global retrieval filter in the form of a blacklist. This blacklist is automatically passed into all tools registered for use with ROSA and is used by those tools to omit anything that matches the blacklist. Simply pass in a list of strings to the `blacklist` parameter when creating a new instance of the `ROSA` class.
+**Answer:** ROSA implements a global retrieval filter in the form of a blacklist. To use this:
+
+1. Create a list of strings representing the patterns you want to block.
+2. Pass this list to the `blacklist` parameter when creating a new instance of the `ROSA` class:
+
+```python
+blacklist = ["sensitive_topic", "private_node"]
+rosa = ROSA(ros_version=2, llm=your_llm, blacklist=blacklist)
+```
+
+This blacklist is automatically passed to all tools registered with ROSA, preventing access to matching items.
 
 ---
 
 **Question:** How can I ensure that ROSA does not perform actions that are outside the robot's capabilities? <br>
-**Answer:** You can add constraints to your tools to ensure that ROSA does not perform actions that are outside the robot's capabilities. For example, you can check the robot's battery level or the availability of certain hardware components before executing a tool. See the [Custom Agents](Custom-Agents) and [Developer Documentation](Developer-Documentation) guides for more information on adding constraints to your tools.
+**Answer:** To prevent ROSA from exceeding the robot's capabilities:
+
+1. Implement constraints in your custom tools to check the robot's state and capabilities before executing actions.
+2. Use the `RobotSystemPrompts` class to provide clear information about the robot's capabilities and limitations.
+3. Add safety checks in your tools to validate parameters and prevent actions that could damage the robot.
+
+Refer to the [Custom Agents](Custom-Agents) and [Developer Documentation](Developer-Documentation) guides for detailed implementation strategies.
+
+### Development and Customization
+
+**Question:** How can I add custom tools to ROSA?
+
+**Answer:** To add custom tools to ROSA:
+
+1. Create a new Python file for your custom tools.
+2. Define your tool functions using the `@tool` decorator from Langchain.
+3. When initializing ROSA, pass your custom tools or tool packages:
+
+```python
+from rosa import ROSA
+from your_custom_tools import custom_tool1, custom_tool2
+
+rosa = ROSA(
+    ros_version=2,
+    llm=your_llm,
+    tools=[custom_tool1, custom_tool2],
+    tool_packages=['your_custom_tool_package']
+)
+```
+
+For more details, see the [Developer Documentation](Developer-Documentation) guide.
+
+---
+
+**Question:** Can I use ROSA with both ROS 1 and ROS 2?
+
+**Answer:** Yes, ROSA supports both ROS 1 and ROS 2. When initializing ROSA, specify the ROS version you're using:
+
+```python
+# For ROS 1
+rosa_ros1 = ROSA(ros_version=1, llm=your_llm)
+
+# For ROS 2
+rosa_ros2 = ROSA(ros_version=2, llm=your_llm)
+```
+
+ROSA will automatically use the appropriate tools and commands for the specified ROS version.
+
+---
+
+**Question:** How can I customize ROSA's behavior for my specific robot?
+
+**Answer:** To customize ROSA for your robot:
+
+1. Create a `RobotSystemPrompts` instance with information about your robot:
+
+```python
+from rosa import ROSA, RobotSystemPrompts
+
+robot_prompts = RobotSystemPrompts(
+    embodiment_and_persona="You are a TurtleBot3 robot...",
+    about_your_capabilities="You can move forward, backward, and rotate...",
+    constraints_and_guardrails="Never exceed a speed of 0.5 m/s..."
+)
+
+rosa = ROSA(ros_version=2, llm=your_llm, prompts=robot_prompts)
+```
+
+2. Implement custom tools specific to your robot's capabilities.
+3. Add safety checks and constraints to your custom tools.
+
+For more information, see the [Custom Agents](Custom-Agents) guide.
