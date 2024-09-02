@@ -1,4 +1,5 @@
-Starting in version `v1.0.6`, the `ROSA` class provides two primary methods for interacting with the agent: `invoke` and `astream`. These methods allow you to send queries to the agent and receive responses, with different behaviors for synchronous and asynchronous operations.
+> [!Note]
+> Starting in version `v1.0.6`, the `ROSA` class provides two primary methods for interacting with the agent: `invoke` and `astream`. These methods allow you to send queries to the agent and receive responses, with different behaviors for synchronous and asynchronous operations.
 
 ## Synchronous Responses with `invoke`
 
@@ -68,7 +69,8 @@ async for event in rosa.astream("Plan a path to the nearest charging station"):
   - You need to process or display incremental results.
   - You're building an application that benefits from streaming responses.
 
-Note: To use `astream`, ensure that you initialize the ROSA instance with `streaming=True`.
+> [!Note]
+> To use `astream`, ensure that you initialize the ROSA instance with `streaming=True`.
 
 By leveraging these methods, you can create flexible and powerful interactions with your ROS-based systems through natural language queries.
 
