@@ -18,6 +18,9 @@ To use the standard OpenAI API with the [`ChatOpenAI`](https://python.langchain.
    OPENAI_API_KEY=your_openai_api_key
    ```
 
+> [!Tip]
+> We recommend using `gpt-4o` with `ROSA` due to its balance of large context length, reasoning capabilities, and relatively low cost.
+
 3. Create a `ChatOpenAI` instance:
 
    ```python
@@ -28,7 +31,7 @@ To use the standard OpenAI API with the [`ChatOpenAI`](https://python.langchain.
    load_dotenv()  # This loads the variables from .env file
 
    openai_llm = ChatOpenAI(
-       model_name="gpt-4",  # or your preferred model
+       model_name="gpt-4o",  # or your preferred model
        temperature=0,
        max_tokens=None,
        timeout=None,
@@ -82,6 +85,7 @@ To use Azure OpenAI, you'll need to create an [`AzureChatOpenAI`](https://python
 
    # Create AzureChatOpenAI instance
    azure_llm = AzureChatOpenAI(
+       model="gpt-4o",
        azure_deployment=os.getenv("DEPLOYMENT_ID"),
        azure_ad_token_provider=token_provider,
        openai_api_type="azure_ad",
@@ -112,6 +116,7 @@ To use Azure OpenAI, you'll need to create an [`AzureChatOpenAI`](https://python
 
    # Create AzureChatOpenAI instance
    azure_llm = AzureChatOpenAI(
+       model="gpt-4o",
        azure_deployment=os.getenv("DEPLOYMENT_ID"),
        openai_api_key=os.getenv("AZURE_OPENAI_API_KEY"),
        azure_endpoint=os.getenv("API_ENDPOINT"),
@@ -128,11 +133,13 @@ To use Azure OpenAI, you'll need to create an [`AzureChatOpenAI`](https://python
 > `ChatOllama` usage is experimental. 
 >
 > The latest Llama models support tool calling, which means they can theoretically be used for building agents.
-> That said, `ROSA` was built to be used with state-of-the-art models like `gpt-4o`, with large context windows,
-> high throughput, and relatively low latency. Achieving similar performance with local models would require 
-> a lot of expensive hardware and additional setup and configuration. 
+> That said, `ROSA` was built to be used with state-of-the-art (hosted) models with large context windows,
+> high throughput, and relatively low latency. Achieving similar performance with local models requires 
+> expensive hardware and additional setup and configuration. 
 > 
-> We have only experimented with `Llama3.1 8b`, and it is severely limited. We do **not** recommend using `Llama3.1 8b` with ROSA. Additionally, the core ROSA agent requires a context window of at least `4k` tokens, so we recommend a minimum context length `>= 8192`  tokens, regardless of which model you use.
+> We have experimented with `Llama3.1 8b`, and it is severely limited, so we do **not** recommend using it with ROSA. 
+> We will be testing `Llama3.1 70b` and its quantized variants and will update this guide as we experiment more.
+
 
 To use Ollama with the [`ChatOllama`](https://python.langchain.com/docs/integrations/chat/ollama) model:
 
