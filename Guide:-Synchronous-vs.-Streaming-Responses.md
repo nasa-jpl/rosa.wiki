@@ -1,4 +1,4 @@
-The `ROSA` class provides two primary methods for interacting with the agent: `invoke` and `astream`. These methods allow you to send queries to the agent and receive responses, with different behaviors for synchronous and asynchronous operations.
+Starting in version `v1.0.6`, the `ROSA` class provides two primary methods for interacting with the agent: `invoke` and `astream`. These methods allow you to send queries to the agent and receive responses, with different behaviors for synchronous and asynchronous operations.
 
 ## Synchronous Responses with `invoke`
 
