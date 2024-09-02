@@ -1,4 +1,9 @@
-ROSA supports both the OpenAI API and Azure OpenAI for its language model. Users can configure and pass either a [`ChatOpenAI`](https://python.langchain.com/v0.2/docs/integrations/chat/openai/), a [`AzureChatOpenAI`](https://python.langchain.com/v0.2/docs/integrations/chat/azure_chat_openai/) instance, or a [`ChatOllama`](https://python.langchain.com/v0.2/docs/integrations/chat/ollama/) instance to the ROSA class. Here's an overview of how to set up and use these LLMs:
+ROSA supports both the OpenAI API and Azure OpenAI for its language model. Users can configure and pass either a [`ChatOpenAI`](https://python.langchain.com/v0.2/docs/integrations/chat/openai/) or [`AzureChatOpenAI`](https://python.langchain.com/v0.2/docs/integrations/chat/azure_chat_openai/) instance to the ROSA class. 
+
+> [!Note]
+> We're also experimenting with the use of local models like `ChatOllama` [(see below)](#Using-ChatOllama)
+
+Here's an overview of how to set up and use these LLMs:
 
 ### Using ChatOpenAI
 
@@ -34,6 +39,9 @@ To use the standard OpenAI API with the [`ChatOpenAI`](https://python.langchain.
    # Pass the LLM to ROSA
    rosa_instance = ROSA(ros_version=2, llm=openai_llm, ...)
    ```
+
+> [!Important]
+> Ensure that you have the necessary environment variables set in your `.env` file or system environment. Always handle your API keys and secrets securely.
 
 ### Using AzureChatOpenAI
 
@@ -115,6 +123,17 @@ To use Azure OpenAI, you'll need to create an [`AzureChatOpenAI`](https://python
 
 ### Using ChatOllama
 
+> [!Warning]
+>
+> `ChatOllama` usage is experimental. 
+>
+> The latest Llama models support tool calling, which means they can theoretically be used for building agents.
+> That said, `ROSA` was built to be used with state-of-the-art models like `gpt-4o`, with large context windows,
+> high throughput, and relatively low latency. Achieving similar performance with local models would require 
+> a lot of expensive hardware and additional setup and configuration. 
+> 
+> We have only experimented with `Llama3.1 8b`, and it is severely limited. We do **not** recommend using `Llama3.1 8b` with ROSA. Additionally, the core ROSA agent requires a context window of at least `4k` tokens, so we recommend a minimum context length `>= 8192`  tokens, regardless of which model you use.
+
 To use Ollama with the [`ChatOllama`](https://python.langchain.com/docs/integrations/chat/ollama) model:
 
 1. Ensure you have Ollama installed and running on your system.
@@ -125,9 +144,9 @@ To use Ollama with the [`ChatOllama`](https://python.langchain.com/docs/integrat
    from langchain_ollama import ChatOllama
 
    ollama_llm = ChatOllama(
-       model="llama3.1",  # or your preferred model
+       model="llama3.1:70b",  # or your preferred model
        temperature=0,
-       num_ctx=4096,  # adjust based on your model's context window
+       num_ctx=8192,  # adjust based on your model's context window
    )
 
    # Pass the LLM to ROSA
@@ -149,14 +168,13 @@ To use Ollama with the [`ChatOllama`](https://python.langchain.com/docs/integrat
    )
    ```
 
-> [!Important]
+> [!Note]
 > Ollama runs locally on your machine, so you don't need to set up API keys or environment variables. However, ensure that you have sufficient system resources to run your chosen model.
-
-Note: Ensure that you have the necessary environment variables set in your `.env` file or system environment. Always handle your API keys and secrets securely.
 
 For more detailed information on using these models, including advanced features like tool calling, streaming, and fine-tuning, refer to the official documentation:
 - [Azure OpenAI Documentation](https://python.langchain.com/v0.2/docs/integrations/chat/azure_chat_openai/)
 - [OpenAI Documentation](https://python.langchain.com/v0.2/docs/integrations/chat/openai/)
 - [Ollama Documentation](https://python.langchain.com/v0.2/docs/integrations/chat/ollama/)
 
-Remember to handle your API keys and secrets securely, preferably using environment variables or a secure secret management system.
+> [!Important]
+> Remember to handle your API keys and secrets securely, preferably using environment variables or a secure secret management system.
