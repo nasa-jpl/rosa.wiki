@@ -8,16 +8,21 @@ This developer guide will help you get setup with ROSA and start developing your
 
 ## Installing ROSA
 
+There are two methods to install ROSA, either by cloning the git repository and installing as a user package, or by installing directly with `pip`.
+
+> [!Tip]
+> Use the `pip` install method if you do not need to modify the core ROSA class.
+
+### From PyPI (for use in other projects)
+```bash
+pip install jpl-rosa
+```
+
 ### From Source (for Development)
 ```bash
 git clone https://github.com/nasa-jpl/rosa.git
 cd rosa
 pip install --user -e .
-```
-
-### From PyPI (for use in other projects)
-```bash
-pip install jpl-rosa
 ```
 
 ## Creating `@tool` Functions
