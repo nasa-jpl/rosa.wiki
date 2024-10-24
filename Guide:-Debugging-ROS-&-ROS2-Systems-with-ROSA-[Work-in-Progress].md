@@ -190,15 +190,15 @@ In this section, we'll explore some common debugging and troubleshooting scenari
 
 ## Scenario 1: Nodes Not Communicating
 
-### Problem
+**Problem**
 
 You're noticing that certain nodes are not communicating as expected. Messages aren't being received, or topics seem inactive.
 
-### Traditional Approach
+**Traditional Approach**
 
 Typically, you would manually check for mismatched topic names, incompatible message types, or network issues by running a series of commands like `rostopic list`, `rostopic info`, and `rosnode info`.
 
-### Using ROSA
+**Using ROSA**
 
 With ROSA, you can diagnose the issue more efficiently.
 
@@ -215,21 +215,21 @@ ROSA will:
 > I found that /my_custom_node is subscribed to the /scan topic, which is of type sensor_msgs/LaserScan. The /scan topic is being published by /turtlebot3_core with the same message type. However, there is a mismatch in the expected message queue size for /my_custom_node, which is set to zero. You may need to adjust the queue size in your subscriber to ensure messages are received correctly.
 > ```
 
-### Benefit
+**Benefit**
 
 ROSA automates the diagnostic process by chaining together multiple tool calls and analyzing the results, saving you time and effort.
 
 ## Scenario 2: Node Crashes on Startup
 
-### Problem
+**Problem**
 
 A node crashes immediately after launch, and you're unsure why.
 
-### Traditional Approach
+**Traditional Approach**
 
 You might check logs, run the node with verbose output, or use debugging tools like `gdb`.
 
-### Using ROSA
+**Using ROSA**
 
 Ask ROSA for assistance.
 
@@ -246,21 +246,21 @@ ROSA will:
 > The node /my_faulty_node is crashing due to a missing dependency: the message type custom_msgs/ImportantData is not found. Please ensure that the custom_msgs package is properly built and sourced. You can try running `rospack find custom_msgs` to check if it's available.
 > ```
 
-### Benefit
+**Benefit**
 
 ROSA quickly identifies the root cause by accessing and interpreting log data, providing actionable advice.
 
 ## Scenario 3: Parameters Not Set Correctly
 
-### Problem
+**Problem**
 
 A node isn't behaving as expected due to incorrect or missing parameters.
 
-### Traditional Approach
+**Traditional Approach**
 
 Manually inspect parameter settings using `rosparam list` and `rosparam get`, and check launch files for configuration errors.
 
-### Using ROSA
+**Using ROSA**
 
 Consult ROSA to verify parameter settings.
 
@@ -283,21 +283,21 @@ ROSA will:
 > However, the 'mode' parameter is expected to be 'manual' based on your configuration files. This mismatch might be causing unexpected behavior.
 > ```
 
-### Benefit
+**Benefit**
 
 ROSA streamlines parameter verification, helping you quickly identify and correct misconfigurations.
 
 ## Scenario 4: Transform (TF) Issues
 
-### Problem
+**Problem**
 
 Your robot's coordinate frames are not aligning correctly, causing issues with navigation or sensor data interpretation.
 
-### Traditional Approach
+**Traditional Approach**
 
 Use tools like `rosrun tf view_frames` and `rosrun tf tf_echo` to inspect the TF tree and individual transforms.
 
-### Using ROSA
+**Using ROSA**
 
 Ask ROSA to analyze the TF frames.
 
@@ -314,21 +314,21 @@ ROSA will:
 > The transform from /odom to /base_link is not being published. This may be due to the robot_state_publisher node not running or not configured properly. Ensure that robot_state_publisher is active and that it has the correct URDF model.
 > ```
 
-### Benefit
+**Benefit**
 
 ROSA provides targeted analysis of TF issues, saving you from manually sifting through the TF tree.
 
 ## Scenario 5: Service Calls Not Working
 
-### Problem
+**Problem**
 
 Service calls fail or do not receive a response.
 
-### Traditional Approach
+**Traditional Approach**
 
 You would use `rosservice list`, `rosservice call`, and `rosservice info` to debug service issues.
 
-### Using ROSA
+**Using ROSA**
 
 Ask ROSA to investigate the issue.
 
@@ -345,11 +345,11 @@ ROSA will:
 > The service /reset_odometry is not available. The node that provides this service, /turtlebot3_core, is not currently running. Please start the /turtlebot3_core node to make the service available.
 > ```
 
-### Benefit
+**Benefit**
 
 ROSA consolidates multiple diagnostic steps into a single interaction, quickly pointing you toward the solution.
 
-## Tips for Effective Interaction with ROSA
+# Tips for Effective Interaction with ROSA
 
 To get the most out of ROSA, consider the following tips:
 
@@ -363,7 +363,7 @@ To get the most out of ROSA, consider the following tips:
 
 - **Verify Actions Before Execution**: When performing actions that could affect your system's state, confirm with ROSA before proceeding.
 
-## Safety Considerations
+# Safety Considerations
 
 While ROSA is a powerful tool, it's essential to use it responsibly:
 
@@ -373,7 +373,7 @@ While ROSA is a powerful tool, it's essential to use it responsibly:
 
 - **Protect Sensitive Information**: Use ROSA's blacklist feature to prevent access to sensitive topics, nodes, or services.
 
-## Conclusion
+# Conclusion
 
 ROSA represents a significant advancement in how developers can interact with ROS systems. By harnessing AI and custom tools, it streamlines the debugging and troubleshooting process, saving time and reducing errors. Whether you're diagnosing communication issues between nodes or verifying system configurations, ROSA provides an efficient and user-friendly approach to managing complex robotic systems.
 
