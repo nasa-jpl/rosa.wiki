@@ -25,4 +25,4 @@ Welcome to the ROSA wiki, the one-stop shop for all things related to ROSA.
 
 [//]: # (Works in Progress)
 ## Works in Progress
-
+- [Debugging ROS and ROS2 Systems with ROSA](https://github.com/nasa-jpl/rosa/wiki/Guide:-Debugging-ROS-ROS2-Systems-with-ROSA-%5BWork-in-Progress%5D)
