@@ -1,24 +1,42 @@
-Table of Contents
 - [General ROSA Questions](#general-rosa-questions)
+  * [What are "Embodied Agents"?](#what-are--embodied-agents--)
+  * [What are the benefits of using AI Agents like ROSA? <br>](#what-are-the-benefits-of-using-ai-agents-like-rosa---br-)
+  * [What's the major advantage of using ROSA over copy-pasting files into ChatGPT?](#what-s-the-major-advantage-of-using-rosa-over-copy-pasting-files-into-chatgpt-)
+  * [How can I get started with ROSA? <br>](#how-can-i-get-started-with-rosa---br-)
+  * [Will robot-specific ROSA agents become available in the future? <br>](#will-robot-specific-rosa-agents-become-available-in-the-future---br-)
+  * [What are ROSA's limitations? <br>](#what-are-rosa-s-limitations---br-)
+  * [How can I adapt ROSA for my ROS-based robot? <br>](#how-can-i-adapt-rosa-for-my-ros-based-robot---br-)
 - [AI Model Questions](#ai-model-questions)
+  * [Which LLM models are supported for use with ROSA? <br>](#which-llm-models-are-supported-for-use-with-rosa---br-)
+  * [Which model do you recommend using? <br>](#which-model-do-you-recommend-using---br-)
 - [Safety and Guardrails](#safety-and-guardrails)
+  * [How can I ensure that ROSA does not perform unsafe actions? <br>](#how-can-i-ensure-that-rosa-does-not-perform-unsafe-actions---br-)
+  * [How can I prevent ROSA from using certain topics, nodes, services, logs, etc. that match a certain pattern? <br>](#how-can-i-prevent-rosa-from-using-certain-topics--nodes--services--logs--etc-that-match-a-certain-pattern---br-)
+  * [How can I ensure that ROSA does not perform actions that are outside the robot's capabilities? <br>](#how-can-i-ensure-that-rosa-does-not-perform-actions-that-are-outside-the-robot-s-capabilities---br-)
 - [Development and Customization](#development-and-customization)
+  * [How can I add custom tools to ROSA?](#how-can-i-add-custom-tools-to-rosa-)
+  * [Can I use ROSA with both ROS 1 and ROS 2?](#can-i-use-rosa-with-both-ros-1-and-ros-2-)
+  * [How can I customize ROSA's behavior for my specific robot?](#how-can-i-customize-rosa-s-behavior-for-my-specific-robot-)
+
+
+***
+
 
 # General ROSA Questions
 
-**Question:** What are "Embodied Agents"? <br>
+## What are "Embodied Agents"?
 **Answer:** An embodied agent is an Artificial Intelligence (AI) system that interacts with its environment through a physical or virtual body. They are able to perceive, act, and interact with their surroundings, and are often used in research and development for a variety of applications. 
 
 ROSA, in particular, is an agent that is embodied in physical or virtual (simulated) robotic systems. It can receive data from its operating environment, ROS/ROS2, or any other connected system to allow it to perceive its environment. ROSA uses Python functions (also called **Tools**) to perform actions within this environment in order to achieve the goals of its operators. All of this is done via natural language to simplify the act of developing and operating robotics.
 
 ---
 
-**Question:** What are the benefits of using AI Agents like ROSA? <br>
+## What are the benefits of using AI Agents like ROSA? <br>
 **Answer:** AI agents like ROSA can help humans interact with robots more effectively by providing natural language understanding and generation capabilities. This can improve the user experience and make it easier for non-experts to interact with robots. Additionally, ROSA can be used to automate many of the tedious tasks and procedures needed to effectively develop, diagnose, debug, and troubleshoot complex robotic systems.
 
 ---
 
-**Question:** What's the major advantage of using a tool like this over just copy-pasting some files into or asking such questions to, say, ChatGPT? Is it just easier since it can talk to the running ROS system directly or do the custom plugins provide something you couldn't achieve 'manually'?
+## What's the major advantage of using ROSA over copy-pasting files into ChatGPT?
 
 **Answer:** ROSA provides several advantages over traditional chat services like ChatGPT:
 
@@ -31,7 +49,7 @@ ROSA, in particular, is an agent that is embodied in physical or virtual (simula
 
 ---
 
-**Question:** How can I get started with ROSA? <br>
+## How can I get started with ROSA? <br>
 **Answer:** To get started with ROSA:
 
 1. Ensure you have Python 3.9+ and ROS Noetic or higher installed.
@@ -52,7 +70,7 @@ rosa.invoke("Your query here")
 
 ---
 
-**Question:** Will robot-specific ROSA agents become available in the future? <br>
+## Will robot-specific ROSA agents become available in the future? <br>
 **Answer:** Yes! We are working on creating robot-specific ROSA agents that are tailored to the capabilities and constraints of specific robots. In particular, we are focusing on agents for the robots listed below. Stay tuned for updates on these agents and their availability to the public.
 - [Open Source Rover (OSR)](https://github.com/nasa-jpl/open-source-rover)
 - [Spot](https://www.bostondynamics.com/spot)
@@ -60,7 +78,7 @@ rosa.invoke("Your query here")
 
 ---
 
-**Question:** What are ROSA's limitations? <br>
+## What are ROSA's limitations? <br>
 **Answer:** ROSA has various limitations that can be grouped into the following categories:
 - **Model Limitations**: 
   - ROSA may not work with all LLM models. See the [Supported Models](Supported-Models) page for more information.
@@ -75,7 +93,7 @@ rosa.invoke("Your query here")
 
 ---
 
-**Question:** How can I adapt ROSA for my ROS-based robot? <br>
+## How can I adapt ROSA for my ROS-based robot? <br>
 **Answer:** To adapt ROSA for your robot:
 
 1. Create a custom agent by inheriting from the `ROSA` class or creating a new instance with custom parameters.
@@ -86,9 +104,9 @@ rosa.invoke("Your query here")
 > [!Tip]
 > For detailed information, see the [Custom Agents](Custom-Agents) and [Developer Documentation](Developer-Documentation) guides.
 
-### AI Model Questions
+# AI Model Questions
 
-**Question:** Which LLM models are supported for use with ROSA? <br> 
+## Which LLM models are supported for use with ROSA? <br> 
 **Answer:** ROSA supports various LLM models, including:
 - OpenAI models (e.g., GPT-3.5, GPT-4)
 - Azure OpenAI models
@@ -99,12 +117,12 @@ rosa.invoke("Your query here")
 
 ---
 
-**Question:** Which model do you recommend using? <br>
+## Which model do you recommend using? <br>
 **Answer:** We recommend using GPT-4o due to its strong reasoning abilities and performance. However, the choice of model may depend on your specific needs, budget, and privacy requirements. For local deployment or increased privacy, consider using a local model through Ollama.
 
-### Safety and Guardrails
+# Safety and Guardrails
 
-**Question:** How can I ensure that ROSA does not perform unsafe actions? <br>
+## How can I ensure that ROSA does not perform unsafe actions? <br>
 **Answer:** To ensure ROSA's safety:
 
 1. Add safety checks to your custom tools to validate parameters and limit actions.
@@ -117,7 +135,7 @@ rosa.invoke("Your query here")
 
 ---
 
-**Question:** How can I prevent ROSA from using certain topics, nodes, services, logs, etc. that match a certain pattern? <br>
+## How can I prevent ROSA from using certain topics, nodes, services, logs, etc. that match a certain pattern? <br>
 **Answer:** ROSA implements a global retrieval filter in the form of a blacklist. To use this:
 
 1. Create a list of strings representing the patterns you want to block.
@@ -132,7 +150,7 @@ This blacklist is automatically passed to all tools registered with ROSA, preven
 
 ---
 
-**Question:** How can I ensure that ROSA does not perform actions that are outside the robot's capabilities? <br>
+## How can I ensure that ROSA does not perform actions that are outside the robot's capabilities? <br>
 **Answer:** To prevent ROSA from exceeding the robot's capabilities:
 
 1. Implement constraints in your custom tools to check the robot's state and capabilities before executing actions.
@@ -142,10 +160,10 @@ This blacklist is automatically passed to all tools registered with ROSA, preven
 > [!Tip]
 > Refer to the [Custom Agents](Custom-Agents) and [Developer Documentation](Developer-Documentation) guides for detailed implementation strategies.
 
-### Development and Customization
 
-**Question:** How can I add custom tools to ROSA?
+# Development and Customization
 
+## How can I add custom tools to ROSA?
 **Answer:** To add custom tools to ROSA:
 
 1. Create a new Python file for your custom tools.
@@ -169,8 +187,7 @@ rosa = ROSA(
 
 ---
 
-**Question:** Can I use ROSA with both ROS 1 and ROS 2?
-
+## Can I use ROSA with both ROS 1 and ROS 2?
 **Answer:** Yes, ROSA supports both ROS 1 and ROS 2. When initializing ROSA, specify the ROS version you're using:
 
 ```python
@@ -186,8 +203,7 @@ ROSA will automatically use the appropriate tools and commands for the specified
 
 ---
 
-**Question:** How can I customize ROSA's behavior for my specific robot?
-
+## How can I customize ROSA's behavior for my specific robot?
 **Answer:** To customize ROSA for your robot:
 
 1. Create a `RobotSystemPrompts` instance with information about your robot:
