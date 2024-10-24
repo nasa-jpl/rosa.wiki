@@ -152,55 +152,41 @@ This is a rather complex query, and there's no telling if the log files will be 
 
 # Parallel Tool Calls
 
-ROSA can execute multiple tools in parallel, significantly reducing the time required to gather information from various sources. This is particularly useful when you need a broad overview of your ROS system.
+ROSA can execute multiple tools in parallel, significantly reducing the time required to gather information from various sources. This is particularly useful when you need a broad overview of your ROS system. For instance, if you want a snapshot of the current state of your ROS system, you can ask:
 
-### Example: Gathering System Overview
+> **User:** "Please give me diagnostics information about the battery, power consumption, and CPU usage."
 
-If you want a snapshot of the current state of your ROS system, you can ask:
-
-> **User:** "Provide me with a list of all nodes, topics, and services currently running."
-
-ROSA will execute the following tools in parallel:
-
-- `rosnode_list` to get the list of nodes.
-- `rostopic_list` to get the list of topics.
-- `rosservice_list` to get the list of services.
+Note that the data we're interested is inter-dependent. That is, we want to know _at a specific moment in time_ the readings from each of the corresponding subsystems. We say this data should be "colocated in time," since taking measurements at different points in time may lead to errors in downstream tasks. In this case, ROSA will be able to execute tool calls in parallel to ensure the readings are close together in time.
 
 > **ROSA:**
+>
+> Invoking `rostopic_echo` with `{"topic": "/battery_status"}` and `rostopic_echo ` with `{"topic": "/power_status"}` and `rostopic_echo ` with `{"topic": "/cpu_status"}`
 > ```
-> Here is the current state of your ROS system:
+> Here is the diagnostic information:
 > 
-> - **Nodes**:
->   - /turtlebot3_core
->   - /turtlebot3_teleop
->   - /rviz
->   - /my_custom_node
+> * Battery Level: 78%
+> * Power Consumption: 21W
+> * CPU Utilization: 6.7% 
 > 
-> - **Topics**:
->   - /cmd_vel
->   - /odom
->   - /scan
->   - /tf
->   - /rosout
->   - /rosout_agg
-> 
-> - **Services**:
->   - /turtlebot3_core/get_parameters
->   - /turtlebot3_core/set_parameters
->   - /turtlebot3_core/reset_odometry
->   - /rosout/get_loggers
->   - /rosout/set_logger_level
-> 
-> Let me know if you need more details on any of these.
+> What else can I help you with?
 > ```
 
-### Speeding Up Data Collection
+> [!Tip]
+> In some cases, ROSA is unaware that certain tools should be called in sequence or in parallel. You can influence this behavior for specific tools in the following ways:
+>
+> 1. Specify that a specific tool could/should be used in parallel in the tool docstring
+> 2. Tell ROSA to do things in parallel or in sequence in the query (e.g. "Call tools X, Y, Z in parallel")
+> 3. Customize ROSA with [`RobotSystemPrompts`](https://github.com/nasa-jpl/rosa/wiki/Developer-Documentation#attributes-of-the-robotsystemprompts-class) that specify the circumstances under which ROSA should use parallel or sequential tool calls.
 
-By executing these tool calls in parallel, ROSA provides the information much faster than manually running each command sequentially. This is especially beneficial in large systems with many nodes and topics.
 
 # Common Scenarios
 
 In this section, we'll explore some common debugging and troubleshooting scenarios and demonstrate how ROSA can assist in resolving them efficiently.
+
+> [!Note]
+> The following scenarios may rely on the existence of tools that are not included with the standard ROSA distribution. For instance, the ability for ROSA to read specific configuration files is a work-in-progress and not released with the open-source version (yet). However, we are including these examples here to demonstrate not only the current capabilities of ROSA, but also possibilities for how it might evolve in the future.
+> 
+> If you have any suggestions for how to improve ROSA, or other common scenarios you think should be listed here, please open an issue or send an email to Rob.Royce@jpl.nasa.gov
 
 ## Scenario 1: Nodes Not Communicating
 
@@ -390,7 +376,5 @@ While ROSA is a powerful tool, it's essential to use it responsibly:
 ## Conclusion
 
 ROSA represents a significant advancement in how developers can interact with ROS systems. By harnessing AI and custom tools, it streamlines the debugging and troubleshooting process, saving time and reducing errors. Whether you're diagnosing communication issues between nodes or verifying system configurations, ROSA provides an efficient and user-friendly approach to managing complex robotic systems.
-
----
 
 By integrating ROSA into your workflow, you can enhance productivity, reduce development time, and focus more on innovation rather than routine tasks. As AI continues to evolve, tools like ROSA will become indispensable assets in the field of robotics.
