@@ -97,7 +97,7 @@ ROSA will use a _single_ tool call, passing in the list of topics, and receiving
 > [!Note]
 > There are two things we'd like to point out in this example:
 > 1. Notice how ROSA first retrieved the list of imu topics before trying to get the list of subscribers. This is expected behavior and highlights the adaptability and context awareness of ROSA.
-> 2. The `ros2_topic_info` tool normally returns additional information, like publishers and message type. Since we asked only for the subscribers, ROSA omitted the other details.
+> 2. The `ros2_topic_info` tool normally returns additional information like publishers and message type. However, since we asked only for the subscribers, ROSA omitted the other details.
 > 
 > You can ask for detailed information about `nodes`, `topics`, `services`, `parameters`, and more.
 
