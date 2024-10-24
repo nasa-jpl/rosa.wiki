@@ -6,7 +6,7 @@
 
 # Basics
 
-ROSA simplifies interaction with your ROS system by allowing you to use natural language queries to perform common tasks. Instead of manually typing commands into the terminal, you can ask simply as ROSA, and it will use its suite of tools to provide you with the information you need.
+ROSA simplifies interaction with your ROS system by allowing you to use natural language queries to perform common tasks. Instead of manually typing commands into the terminal, you can simply ask ROSA, and it will use its suite of tools to provide you with the information you need.
 
 ## Listing Primitives
 
