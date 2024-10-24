@@ -18,7 +18,7 @@ ROSA will process your request and utilize its built-in tools to retrieve the in
 
 > **ROSA:**
 >
-> Invoking `rosnode_list` with `{}`
+> Invoking [`rosnode_list`](https://github.com/nasa-jpl/rosa/blob/5a4640938c24cb1ea41768434da135fe72f51086/src/rosa/tools/ros1.py#L238) with `{}`
 > 
 > ```
 > Here are the active nodes:
@@ -48,7 +48,7 @@ ROSA will understand that you only want to see topics with the word "camera" in 
 
 > **ROSA:**
 > 
-> Invoking `ros2_topic_list` with `{"pattern": ".*camera.*"}`
+> Invoking [`ros2_topic_list`](https://github.com/nasa-jpl/rosa/blob/5a4640938c24cb1ea41768434da135fe72f51086/src/rosa/tools/ros2.py#L104) with `{"pattern": ".*camera.*"}`
 > ```
 > Sure, here are the camera topics:
 > 
@@ -78,9 +78,9 @@ ROSA will use a _single_ tool call, passing in the list of topics, and receiving
 
 > **ROSA:**
 > 
-> Invoking `ros2_topic_list` with `{"pattern": ".*imu.*"}
+> Invoking [`ros2_topic_list`](https://github.com/nasa-jpl/rosa/blob/5a4640938c24cb1ea41768434da135fe72f51086/src/rosa/tools/ros2.py#L104) with `{"pattern": ".*imu.*"}
 > 
-> Invoking `ros2_topic_info` with `{"topics": ['/imu/center', '/imu/head']}`
+> Invoking [`ros2_topic_info`](https://github.com/nasa-jpl/rosa/blob/5a4640938c24cb1ea41768434da135fe72f51086/src/rosa/tools/ros2.py#L195) with `{"topics": ['/imu/center', '/imu/head']}`
 > 
 > ```
 > Here is a list of subscribers for the camera RGB topics:
